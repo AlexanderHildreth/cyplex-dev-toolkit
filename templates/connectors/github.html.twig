@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GitHub: {{ profile.login }}{% endblock %}
+
+{% block body %}
+<section class="connector-page section-page">
+    <div class="connector-header">
+        <h1 class="connector-title">{{ profile.login }} ({{ profile.name }})</h1>
+        <div class="connector-actions">
+                <a class="bt-btn" href="{{ path('connector_github_connect') }}">Connect</a>
+            </div>
+    </div>
+
+    {% if profile.bio %}
+        <p class="connector-bio">{{ profile.bio }}</p>
+    {% endif %}
+
+    <h2 class="connector-list-title">Repositories ({{ repos|length }})</h2>
+
+    <table class="repo-table">
+        <thead>
+            <tr><th>Name</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            {% if repos|length > 0 %}
+                {% for r in repos %}
+                    <tr class="{% if loop.index0 is even %}row-even{% else %}row-odd{% endif %}">
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.description }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr class="row-empty"><td colspan="2" class="u-muted">No repositories found</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</section>
+
+{# OAuth-only flow: connect button redirects to GitHub OAuth; no manual modal #}
+{% endblock %}

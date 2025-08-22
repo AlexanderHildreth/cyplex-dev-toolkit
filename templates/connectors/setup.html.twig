@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connect GitHub{% endblock %}
+
+{% block body %}
+    <div class="bt-card">
+        <h1>Connect GitHub</h1>
+        <p>Provide the GitHub username or organization you want to connect.</p>
+        <form method="get" action="{{ path('connector_github_preview') }}">
+            <div class="input-row">
+                <label for="username">GitHub username / org</label>
+                <input id="username" name="username" type="text" required />
+            </div>
+            <div class="btn-row">
+                <button class="bt-btn" type="submit">Preview repositories</button>
+                <a class="bt-btn" href="{{ path('connector_github_connect') }}">Connect via OAuth</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

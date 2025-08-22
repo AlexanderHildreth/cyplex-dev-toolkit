@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+        {# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+            {# Minimal brutalist stylesheet fallback/load: public/css/brutalist.css #}
+            <link rel="stylesheet" href="{{ asset('css/brutalist.css') }}">
+        {% endblock %}
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+    <body>
+        <header class="bt-header">
+            <div class="bt-title"><a href="{{ path('app_dashboard') }}">Dev Toolkit</a></div>
+            <nav class="bt-nav">{% block nav %}{% endblock %}</nav>
+            <div class="bt-user">
+                {% if app.user %}
+                    <span class="bt-hello">Hello, {{ app.user.getUsername }}</span>
+                    <button class="bt-burger" id="btBurger" aria-label="Menu">☰</button>
+                    <div class="bt-burger-menu" id="btBurgerMenu" aria-hidden="true">
+                        <ul>
+                            <li><a href="{{ path('app_logout') }}">Logout</a></li>
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="app-layout">
+            {% include '_sidebar.html.twig' %}
+            <main class="site-main bt-main">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="bt-flash bt-flash-{{ label }}">{{ message }}</div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+
+        <footer class="bt-footer">
+            <small>Dev Toolkit</small>
+        </footer>
+    </body>
+    <script>
+        // burger menu toggle (plain, tiny JS)
+        (function(){
+            var btn = document.getElementById('btBurger');
+            var menu = document.getElementById('btBurgerMenu');
+            if(!btn || !menu) return;
+            btn.addEventListener('click', function(e){
+                var open = menu.getAttribute('aria-hidden') === 'true';
+                menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+                menu.style.display = open ? 'block' : 'none';
+            });
+            // close when clicking outside
+            document.addEventListener('click', function(e){
+                if(!menu.contains(e.target) && !btn.contains(e.target)){
+                    menu.setAttribute('aria-hidden','true'); menu.style.display='none';
+                }
+            });
+        })();
+    </script>
+</html>

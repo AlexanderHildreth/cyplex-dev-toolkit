@@ -1,0 +1,22 @@
+{# templates/connectors/_connect_modal.html.twig - modal partial for manual connect #}
+<div id="connectModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">×</button>
+        <h3>Connect GitHub</h3>
+        <form method="post" action="{{ path('connector_github_manual_connect') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('connector_github_manual') }}" />
+            <div class="input-row">
+                <label for="organization_name">Organization name</label>
+                <input id="organization_name" name="organization_name" required />
+            </div>
+            <div class="input-row">
+                <label for="access_token">Access token</label>
+                <input id="access_token" name="access_token" required />
+            </div>
+            <div class="btn-row">
+                <button type="button" class="bt-btn" id="modalCancel">Cancel</button>
+                <button type="submit" class="bt-btn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+{# templates/_sidebar.html.twig - dynamic sidebar that shows connectors and setup link #}
+<aside id="logo-sidebar" class="bt-sidebar">
+    <nav>
+        <ul>
+            <li><a href="{{ path('app_dashboard') }}">Dashboard</a></li>
+            <li>
+                <a href="#" aria-expanded="{{ app.request.pathinfo starts with('/connectors') ? 'true' : 'false' }}">Connectors</a>
+                <ul>
+                    {% set has_github = false %}
+                    {% if app.user is defined and app.user is not null %}
+                        {% for c in app.user.getOauthClients() %}
+                            {% if c.getProvider() == 'github' %}
+                                {% set has_github = true %}
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+
+                    {% if has_github %}
+                        <li><a href="{{ path('connector_github_profile', {username: app.user.getUsername()}) }}">GitHub</a></li>
+                    {% else %}
+                        <li><a href="{{ path('connector_github_setup') }}">Add GitHub connection</a></li>
+                    {% endif %}
+                </ul>
+            </li>
+            <li><a href="#">Other</a></li>
+        </ul>
+    </nav>
+</aside>
